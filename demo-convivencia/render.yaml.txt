@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: convivencia-demo-api
+    env: node
+    plan: free
+    buildCommand: npm install && npm run build
+    preDeployCommand: npm run migrate:prod && npm run seed:prod
+    startCommand: npm run start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: convivencia-demo-db
+          property: connectionString
+      - key: JWT_SECRET
+        generateValue: true
+
+  - type: psql
+    name: convivencia-demo-db
+    plan: free
+    postgresMajorVersion: 15

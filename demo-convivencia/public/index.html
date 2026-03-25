@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo SaaS - Convivencia Escolar</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="login-view" class="container">
+        <h2>Ingreso a Plataforma</h2>
+        <form id="login-form">
+            <input type="email" id="email" placeholder="Correo" value="convivencia@demo.cl" required>
+            <input type="password" id="password" placeholder="Contraseña" value="123456" required>
+            <button type="submit">Ingresar</button>
+        </form>
+        <p id="login-error" class="error"></p>
+    </div>
+
+    <div id="app-view" class="container hidden">
+        <header>
+            <h1>Colegio Demo</h1>
+            <nav>
+                <button onclick="showView('dashboard')">Dashboard</button>
+                <button onclick="showView('casos')">Casos</button>
+                <button onclick="showView('hoja-vida')">Hoja de Vida</button>
+                <button onclick="logout()">Salir</button>
+            </nav>
+        </header>
+
+        <main id="dashboard" class="view">
+            <h2>Dashboard</h2>
+            <div id="stats-container" class="stats"></div>
+        </main>
+
+        <main id="casos" class="view hidden">
+            <h2>Gestión de Casos</h2>
+            <div id="cases-list"></div>
+        </main>
+
+        <main id="hoja-vida" class="view hidden">
+            <h2>Hojas de Vida (Estudiantes)</h2>
+            <div id="students-list"></div>
+            <div id="life-sheet-details" class="hidden">
+                <h3 id="current-student-name"></h3>
+                <div id="annotations-list"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
